@@ -62,7 +62,7 @@ function App() {
     <div style={{ fontSize }} className="app" onClick={() => { openMenu(false) }}>
       {drops}
       <div className={`options-menu-button ${menuOpen ? 'open' : ''}`} onClick={evt => { evt.stopPropagation(); openMenu(!menuOpen) }}>
-        <div class="label">{menuOpen ? 'options' : 'menu'}</div>
+        <div className="label">{menuOpen ? 'options' : 'menu'}</div>
         <div className="inputs">
           <label title="Size in pixels of glyphs (smaller size may cause performance issues on slower machines)" onClick={evt => evt.stopPropagation()}>
             Glyph Size
