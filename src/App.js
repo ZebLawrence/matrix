@@ -11,23 +11,23 @@ function App() {
   const [menuOpen, openMenu] = useState(false);
   const [glyphShadow, setGlyphShadow] = useState(true);
 
-  const setDimentions = useCallback(() => {
+  const setDimensions = useCallback(() => {
     setEmHeight(Math.floor(document.documentElement.clientHeight / fontSize));
     setEmWidth(Math.floor(document.documentElement.clientWidth / fontSize));    
   }, [fontSize]);
 
   useLayoutEffect(() => {
-    setDimentions();
-    window.addEventListener('resize', setDimentions);
+    setDimensions();
+    window.addEventListener('resize', setDimensions);
     
     return () => {
-      window.removeEventListener('resize', setDimentions);
+      window.removeEventListener('resize', setDimensions);
     }
-  }, [setDimentions]);
+  }, [setDimensions]);
 
   useEffect(() => {
-    setDimentions();
-  }, [fontSize, setDimentions]);
+    setDimensions();
+  }, [fontSize, setDimensions]);
 
   const handleFontSize = evt => {
     const { currentTarget: { value } } = evt;

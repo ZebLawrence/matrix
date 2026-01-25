@@ -34,7 +34,7 @@ function RainDrop({ emHeight, speed, changeRate, glyphShadow }) {
     return () => {
       clearInterval(timer);
     };
-    // glyphs is static data from JSON and doesn't need to be in the dependency array
+    // glyphs is from imported JSON data and is static across all renders
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [emHeight, changeRate]);
 
