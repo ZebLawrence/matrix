@@ -1,4 +1,4 @@
-import { useLayoutEffect, useState, useEffect } from 'react'
+import { useLayoutEffect, useState, useEffect, useCallback } from 'react'
 import RainDrop from './RainDrop';
 import './App.scss';
 
@@ -11,23 +11,23 @@ function App() {
   const [menuOpen, openMenu] = useState(false);
   const [glyphShadow, setGlyphShadow] = useState(true);
 
-  const setDimentions = () => {
+  const setDimensions = useCallback(() => {
     setEmHeight(Math.floor(document.documentElement.clientHeight / fontSize));
     setEmWidth(Math.floor(document.documentElement.clientWidth / fontSize));    
-  };
+  }, [fontSize]);
 
   useLayoutEffect(() => {
-    setDimentions();
-    window.addEventListener('resize', setDimentions);
+    setDimensions();
+    window.addEventListener('resize', setDimensions);
     
     return () => {
-      window.removeEventListener('resize', setDimentions);
+      window.removeEventListener('resize', setDimensions);
     }
-  }, []);
+  }, [setDimensions]);
 
   useEffect(() => {
-    setDimentions();
-  }, [fontSize]);
+    setDimensions();
+  }, [fontSize, setDimensions]);
 
   const handleFontSize = evt => {
     const { currentTarget: { value } } = evt;
@@ -62,7 +62,7 @@ function App() {
     <div style={{ fontSize }} className="app" onClick={() => { openMenu(false) }}>
       {drops}
       <div className={`options-menu-button ${menuOpen ? 'open' : ''}`} onClick={evt => { evt.stopPropagation(); openMenu(!menuOpen) }}>
-        <div class="label">{menuOpen ? 'options' : 'menu'}</div>
+        <div className="label">{menuOpen ? 'options' : 'menu'}</div>
         <div className="inputs">
           <label title="Size in pixels of glyphs (smaller size may cause performance issues on slower machines)" onClick={evt => evt.stopPropagation()}>
             Glyph Size
@@ -77,7 +77,7 @@ function App() {
             <input onBlur={handleCharacterRate} defaultValue={changeRate} />
           </label>
           <label title="Add blue and red chromatic shift behind the glyphs (may cause performance issues on slower machines)" onClick={evt => evt.stopPropagation()}>
-            Glyph Cromatic Aberation
+            Glyph Chromatic Aberration
             <input type="checkbox" onChange={() => { setGlyphShadow(!glyphShadow) }} defaultChecked={glyphShadow} />
           </label>
         </div>
