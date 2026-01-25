@@ -77,7 +77,7 @@ function App() {
             <input onBlur={handleCharacterRate} defaultValue={changeRate} />
           </label>
           <label title="Add blue and red chromatic shift behind the glyphs (may cause performance issues on slower machines)" onClick={evt => evt.stopPropagation()}>
-            Glyph Cromatic Aberation
+            Glyph Chromatic Aberration
             <input type="checkbox" onChange={() => { setGlyphShadow(!glyphShadow) }} defaultChecked={glyphShadow} />
           </label>
         </div>
